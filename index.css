@@ -1,0 +1,802 @@
+/* === 1. GLOBAL STYLES & VARIABLES === */
+:root {
+  --color-pink: #ff6b8b;
+  --color-pink-hover: #ff477e;
+  --color-orange: #ff9f43;
+  --color-orange-hover: #f08a24;
+  --color-yellow: #feca57;
+  --color-yellow-hover: #ffb72b;
+  --color-green: #1dd1a1;
+  --color-green-hover: #10ac84;
+  --color-blue: #48dbfb;
+  --color-blue-hover: #0abde3;
+  --color-purple: #9b5de5;
+  --color-purple-hover: #8338ec;
+  --color-bg-start: #f3e7e9;
+  --color-bg-end: #e3eeff;
+  
+  --font-main: 'Jua', sans-serif;
+  --font-hand: 'Dongle', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+body {
+  font-family: var(--font-main);
+  background: linear-gradient(135deg, var(--color-bg-start) 0%, #eef1f6 50%, var(--color-bg-end) 100%);
+  background-size: 400% 400%;
+  animation: gradientBG 12s ease infinite;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  color: #2c3e50;
+}
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+#app-container {
+  width: 100%;
+  max-width: 480px;
+  height: 95vh;
+  max-height: 850px;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 8px solid #ffffff;
+  border-radius: 40px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08), inset 0 2px 4px rgba(255, 255, 255, 0.5);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+}
+
+/* === 2. HEADER & LAYOUT === */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  position: relative;
+  z-index: 5;
+}
+
+.rainbow-title {
+  font-size: 2.2rem;
+  background: linear-gradient(45deg, var(--color-pink), var(--color-orange), var(--color-yellow), var(--color-green), var(--color-blue));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(2px 2px 0px rgba(255, 255, 255, 0.8));
+  animation: wiggleTitle 3s ease-in-out infinite alternate;
+}
+
+@keyframes wiggleTitle {
+  0% { transform: rotate(-2deg) scale(1); }
+  100% { transform: rotate(2deg) scale(1.03); }
+}
+
+.streak-badge {
+  background: white;
+  border: 3px solid #ffbe0b;
+  border-radius: 18px;
+  padding: 4px 10px;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: bold;
+  box-shadow: 0 4px 0 rgba(0,0,0,0.05);
+}
+
+.streak-icon {
+  font-size: 1.2rem;
+  animation: flameBounce 0.6s infinite alternate;
+}
+
+@keyframes flameBounce {
+  from { transform: translateY(0) scale(1); }
+  to { transform: translateY(-4px) scale(1.2); }
+}
+
+/* Card Styling with pop entrance */
+.card-pop {
+  background: rgba(255, 255, 255, 0.9);
+  border: 4px solid #ffffff;
+  border-radius: 25px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.04);
+  padding: 16px;
+  width: 100%;
+  animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes popIn {
+  from { transform: scale(0.85); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* === 3. MASCOT (CSS ART) === */
+.pet-playground {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 15px;
+  position: relative;
+}
+
+.pet-area {
+  height: 120px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.pet {
+  position: relative;
+  width: 75px;
+  height: 75px;
+  animation: petFloat 3s ease-in-out infinite;
+}
+
+@keyframes petFloat {
+  0% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(3deg); }
+  100% { transform: translateY(0) rotate(0deg); }
+}
+
+.pet-body {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #e1b12c 0%, #fbc531 100%);
+  border-radius: 50% 50% 48% 48%;
+  border: 4px solid #2f3640;
+  box-shadow: inset -4px -4px 8px rgba(0,0,0,0.1), 0 6px 0 rgba(0,0,0,0.05);
+}
+
+.pet-eyes {
+  position: absolute;
+  top: 20px;
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  padding: 0 10px;
+}
+
+.eye {
+  width: 12px;
+  height: 12px;
+  background: #2f3640;
+  border-radius: 50%;
+  position: relative;
+  animation: petBlink 4s infinite;
+}
+
+.pupil {
+  width: 4px;
+  height: 4px;
+  background: #fff;
+  border-radius: 50%;
+  position: absolute;
+  top: 2px;
+  left: 2px;
+}
+
+@keyframes petBlink {
+  0%, 94%, 100% { transform: scaleY(1); }
+  97% { transform: scaleY(0.1); }
+}
+
+.pet-cheeks {
+  position: absolute;
+  top: 32px;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 6px;
+}
+
+.pet-cheeks::before, .pet-cheeks::after {
+  content: '';
+  width: 10px;
+  height: 6px;
+  background: rgba(232, 65, 24, 0.4);
+  border-radius: 50%;
+}
+
+.pet-mouth {
+  position: absolute;
+  top: 30px;
+  left: calc(50% - 6px);
+  width: 12px;
+  height: 8px;
+  border-bottom: 3px solid #2f3640;
+  border-radius: 0 0 8px 8px;
+}
+
+.pet-hands {
+  position: absolute;
+  top: 40px;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 2px;
+  z-index: 2;
+}
+
+.hand {
+  width: 10px;
+  height: 10px;
+  background: #fbc531;
+  border: 3px solid #2f3640;
+  border-radius: 50%;
+}
+
+.hand.left { transform: rotate(15deg); }
+.hand.right { transform: rotate(-15deg); }
+
+/* Accessory system styling */
+.pet-accessory {
+  position: absolute;
+  font-size: 1.8rem;
+  z-index: 10;
+  pointer-events: none;
+  filter: drop-shadow(1px 2px 0px rgba(0,0,0,0.15));
+}
+
+.pet-accessory.hat {
+  top: -24px;
+  left: calc(50% - 15px);
+  transform: rotate(-10deg);
+}
+
+.pet-accessory.ribbon {
+  top: 2px;
+  right: -8px;
+  transform: rotate(20deg);
+  font-size: 1.6rem;
+}
+
+.pet-accessory.glasses {
+  top: 14px;
+  left: calc(50% - 21px);
+  font-size: 2.2rem;
+}
+
+.pet-accessory.crown {
+  top: -30px;
+  left: calc(50% - 17px);
+  animation: crownGlow 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes crownGlow {
+  from { transform: translateY(0) scale(1); }
+  to { transform: translateY(-4px) scale(1.05); }
+}
+
+/* Speech bubble styled for pet */
+.speech-bubble {
+  position: absolute;
+  top: -55px;
+  left: calc(50% - 100px);
+  width: 200px;
+  background: white;
+  border: 3px solid #2f3640;
+  border-radius: 18px;
+  padding: 8px 12px;
+  font-size: 0.95rem;
+  line-height: 1.3;
+  text-align: center;
+  box-shadow: 0 6px 0 rgba(0,0,0,0.05);
+}
+
+.speech-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -11px;
+  left: calc(50% - 8px);
+  border-width: 11px 8px 0;
+  border-style: solid;
+  border-color: white transparent;
+  display: block;
+  width: 0;
+}
+
+.speech-bubble::before {
+  content: '';
+  position: absolute;
+  bottom: -15px;
+  left: calc(50% - 10px);
+  border-width: 13px 10px 0;
+  border-style: solid;
+  border-color: #2f3640 transparent;
+  display: block;
+  width: 0;
+  z-index: -1;
+}
+
+/* --- Stats & Level system --- */
+.pet-stats {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1rem;
+  font-weight: bold;
+}
+
+.level-label {
+  color: var(--color-purple-hover);
+}
+
+.xp-ratio {
+  color: #7f8c8d;
+}
+
+.xp-bar-outer {
+  width: 100%;
+  height: 14px;
+  background: #eceff1;
+  border-radius: 8px;
+  border: 2px solid white;
+  overflow: hidden;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.03);
+}
+
+.xp-bar-inner {
+  height: 100%;
+  background: linear-gradient(to right, var(--color-purple), var(--color-pink));
+  width: 0%;
+  border-radius: 6px;
+  transition: width 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+}
+
+.pet-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.snack-inventory {
+  font-size: 1.05rem;
+  font-weight: bold;
+}
+
+.snack-inventory .highlight {
+  color: var(--color-orange);
+  font-size: 1.3rem;
+}
+
+/* === 4. BUTTONS & CONTROLS === */
+.btn-bubble {
+  font-family: var(--font-main);
+  font-size: 1.1rem;
+  padding: 10px 20px;
+  border-radius: 20px;
+  border: 3px solid #ffffff;
+  color: white;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.1s ease;
+  box-shadow: 0 5px 0 rgba(0,0,0,0.1), 0 10px 15px rgba(0,0,0,0.05);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-shadow: 1px 1px 0px rgba(0, 0, 0, 0.1);
+}
+
+.btn-bubble:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 0 rgba(0,0,0,0.1), 0 12px 18px rgba(0,0,0,0.08);
+}
+
+.btn-bubble:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 rgba(0,0,0,0.1), 0 3px 6px rgba(0,0,0,0.05);
+}
+
+.btn-orange { background-color: var(--color-orange); }
+.btn-yellow { background-color: var(--color-yellow); color: #6f1e51; text-shadow: 1px 1px 0px rgba(255,255,255,0.4); border-color: #ffeaa7; }
+.btn-pink { background-color: var(--color-pink); }
+.btn-blue { background-color: var(--color-blue); }
+
+.small-btn {
+  font-size: 0.95rem;
+  padding: 6px 14px;
+  border-radius: 15px;
+}
+
+/* === 5. TODO SECTION === */
+.todo-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0; /* Important for scroll container inside flex */
+}
+
+/* Tabs */
+.todo-tabs {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+}
+
+.tab-btn {
+  flex: 1;
+  font-family: var(--font-main);
+  font-size: 1.1rem;
+  padding: 10px 0;
+  border: 3px solid white;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: #7f8c8d;
+}
+
+.tab-btn.active {
+  background: white;
+  color: var(--color-pink);
+  border-color: var(--color-pink);
+  box-shadow: 0 6px 12px rgba(255, 107, 107, 0.08);
+  transform: translateY(-1px);
+}
+
+/* Input Form */
+.todo-input-row {
+  display: flex;
+  gap: 8px;
+  padding: 8px 12px;
+  align-items: center;
+}
+
+#todo-input {
+  flex: 1;
+  padding: 8px 12px;
+  border-radius: 15px;
+  border: 2px solid #e2e8f0;
+  font-family: var(--font-main);
+  font-size: 1rem;
+  outline: none;
+  background: #f8fafc;
+  transition: all 0.2s;
+}
+
+#todo-input:focus {
+  border-color: var(--color-orange);
+  background: white;
+}
+
+.todo-select {
+  padding: 8px 6px;
+  border-radius: 15px;
+  border: 2px solid #e2e8f0;
+  font-family: var(--font-main);
+  background: #f8fafc;
+  outline: none;
+  cursor: pointer;
+}
+
+/* Lists and Items */
+.todo-list-container {
+  flex: 1;
+  overflow-y: auto;
+  padding: 4px;
+}
+
+.todo-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: white;
+  border: 3px solid #f1f2f6;
+  border-radius: 20px;
+  padding: 10px 16px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.01);
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+  animation: slideIn 0.3s ease forwards;
+}
+
+@keyframes slideIn {
+  from { transform: translateY(10px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.todo-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 12px rgba(0,0,0,0.03);
+  border-color: #dfe4ea;
+}
+
+/* Cute Custom Checkbox */
+.todo-checkbox-wrapper {
+  display: block;
+  position: relative;
+  width: 26px;
+  height: 26px;
+  cursor: pointer;
+}
+
+.todo-checkbox-wrapper input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+.checkmark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 26px;
+  width: 26px;
+  background-color: #f1f2f6;
+  border: 3px solid #ced6e0;
+  border-radius: 50%;
+  transition: all 0.15s ease;
+}
+
+.todo-checkbox-wrapper:hover input ~ .checkmark {
+  background-color: #dfe4ea;
+}
+
+.todo-checkbox-wrapper input:checked ~ .checkmark {
+  background-color: var(--color-green);
+  border-color: var(--color-green);
+  animation: checkboxPop 0.3s ease;
+}
+
+@keyframes checkboxPop {
+  0% { transform: scale(0.8); }
+  50% { transform: scale(1.35); }
+  100% { transform: scale(1); }
+}
+
+.checkmark:after {
+  content: "";
+  position: absolute;
+  display: none;
+}
+
+.todo-checkbox-wrapper input:checked ~ .checkmark:after {
+  display: block;
+}
+
+.todo-checkbox-wrapper .checkmark:after {
+  left: 7px;
+  top: 3px;
+  width: 5px;
+  height: 10px;
+  border: solid white;
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg);
+}
+
+.todo-text {
+  flex: 1;
+  font-size: 1.1rem;
+  color: #2f3542;
+  transition: all 0.2s;
+}
+
+/* Checked styling */
+.todo-item.completed {
+  border-color: #eceff1;
+  background: #f8f9fa;
+  opacity: 0.65;
+}
+
+.todo-item.completed .todo-text {
+  text-decoration: line-through;
+  color: #a4b0be;
+}
+
+/* Delete Button */
+.btn-delete {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.2rem;
+  color: #ced6e0;
+  transition: color 0.15s;
+  padding: 4px;
+}
+
+.btn-delete:hover {
+  color: var(--color-pink-hover);
+}
+
+/* Empty states */
+.empty-state {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 0;
+  color: #a4b0be;
+  text-align: center;
+}
+
+.empty-icon {
+  font-size: 3rem;
+  margin-bottom: 8px;
+  animation: bounce 1.5s infinite alternate;
+}
+
+/* === 6. OVERLAYS & LEVELUP === */
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(8px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+  padding: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.levelup-card {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  background: white;
+  padding: 25px;
+  max-width: 360px;
+  box-shadow: 0 20px 30px rgba(0,0,0,0.15);
+}
+
+.levelup-emoji {
+  font-size: 3.5rem;
+  animation: bounce 0.6s infinite alternate;
+}
+
+.levelup-info {
+  font-size: 1.2rem;
+}
+
+.levelup-info .highlight {
+  font-weight: bold;
+  color: var(--color-purple-hover);
+}
+
+.levelup-unlock {
+  border: 4px dashed var(--color-yellow);
+  background: #fffdf0;
+  border-radius: 20px;
+  padding: 12px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+}
+
+.unlock-item-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #fff9db 0%, #ffe066 100%);
+  border: 3px solid var(--color-yellow);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.6rem;
+  flex-shrink: 0;
+  animation: spin 5s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.unlock-item-text {
+  font-size: 0.95rem;
+  color: #2c3e50;
+  line-height: 1.3;
+}
+
+/* === 7. FOOTER & MISC === */
+.app-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 15px;
+  border-top: 2px dashed #e2e8f0;
+  padding-top: 12px;
+  font-size: 0.9rem;
+  color: #7f8c8d;
+}
+
+.btn-reset {
+  background: none;
+  border: 2px solid #ced6e0;
+  color: #a4b0be;
+  font-family: var(--font-main);
+  padding: 4px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-reset:hover {
+  background: var(--color-pink);
+  color: white;
+  border-color: var(--color-pink);
+}
+
+/* Confetti heart particles */
+.heart-particle {
+  position: absolute;
+  font-size: 1.5rem;
+  pointer-events: none;
+  z-index: 99;
+  animation: heartFloatUp 1.2s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+}
+
+@keyframes heartFloatUp {
+  0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; }
+  100% { transform: translate(var(--dx), var(--dy)) scale(1.2) rotate(var(--rot)); opacity: 0; }
+}
+
+@keyframes bounce {
+  from { transform: translateY(0); }
+  to { transform: translateY(-8px); }
+}
+
+/* Shake wrong item */
+.shake-item {
+  animation: shakeAction 0.5s cubic-bezier(.36,.07,.19,.97) both;
+}
+
+@keyframes shakeAction {
+  10%, 90% { transform: translate3d(-1px, 0, 0); }
+  20%, 80% { transform: translate3d(2px, 0, 0); }
+  30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+  40%, 60% { transform: translate3d(4px, 0, 0); }
+}

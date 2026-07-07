@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>마법의 반려동물 투두 🐾</title>
+  <link rel="stylesheet" href="index.css">
+  <!-- Google Fonts for bubbly, clean layouts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dongle:wght@400;700&family=Jua&family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="app-container">
+    
+    <!-- === HEADER === -->
+    <header class="app-header">
+      <h1 class="rainbow-title">반려몽 투두 🐾</h1>
+      <div class="streak-badge" title="연속 하루 성공 기록">
+        <span class="streak-icon">🔥</span>
+        <span id="streak-count">0</span>일째 완료!
+      </div>
+    </header>
+
+    <!-- === PET PLAYGROUND (Mascot & Progress) === -->
+    <section class="pet-playground card-pop">
+      <!-- Mascot Container -->
+      <div class="pet-area">
+        <div class="pet" id="pet-mong">
+          <!-- Accessories unlocked by Level -->
+          <div class="pet-accessory hat" id="pet-hat" style="display: none;">🎓</div>
+          <div class="pet-accessory ribbon" id="pet-ribbon" style="display: none;">🎀</div>
+          <div class="pet-accessory glasses" id="pet-glasses" style="display: none;">👓</div>
+          <div class="pet-accessory crown" id="pet-crown" style="display: none;">👑</div>
+          
+          <div class="pet-body">
+            <div class="pet-eyes">
+              <div class="eye left"><div class="pupil"></div></div>
+              <div class="eye right"><div class="pupil"></div></div>
+            </div>
+            <div class="pet-cheeks"></div>
+            <div class="pet-mouth"></div>
+            <div class="pet-hands">
+              <div class="hand left"></div>
+              <div class="hand right"></div>
+            </div>
+          </div>
+          <div class="speech-bubble" id="pet-bubble">오늘 할 일을 시작해볼까? 몽! 🐹</div>
+        </div>
+      </div>
+
+      <!-- Pet Info Board -->
+      <div class="pet-stats">
+        <div class="stat-header">
+          <span class="level-label">Level <span id="pet-level">1</span></span>
+          <span class="xp-ratio"><span id="current-xp">0</span> / <span id="next-xp">100</span> XP</span>
+        </div>
+        <div class="xp-bar-outer">
+          <div class="xp-bar-inner" id="xp-bar-inner" style="width: 0%;"></div>
+        </div>
+        <div class="pet-actions">
+          <div class="snack-inventory">
+            <span class="snack-icon">🍪</span> 간식: <span id="snack-count" class="highlight">0</span>개
+          </div>
+          <button id="btn-feed" class="btn-bubble btn-yellow small-btn">
+            🍪 간식 주기 (+15 XP)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- === TODO MANAGEMENT === -->
+    <section class="todo-section">
+      <!-- Tabs to switch view -->
+      <div class="todo-tabs">
+        <button class="tab-btn active" id="tab-once" data-type="once">
+           오늘 할 일
+        </button>
+        <button class="tab-btn" id="tab-daily" data-type="daily">
+          🔄 매일 루틴
+        </button>
+      </div>
+
+      <!-- Todo Input Field -->
+      <div class="todo-input-row card-pop">
+        <input type="text" id="todo-input" placeholder="새로운 할 일을 입력해줘!" maxlength="30">
+        <select id="todo-type-select" class="todo-select">
+          <option value="once">오늘만</option>
+          <option value="daily">매일반복</option>
+        </select>
+        <button id="btn-add-todo" class="btn-bubble btn-orange small-btn">추가!</button>
+      </div>
+
+      <!-- Active Todo List -->
+      <div class="todo-list-container">
+        <ul id="todo-list" class="todo-list">
+          <!-- Items will be populated dynamically -->
+        </ul>
+        <div class="empty-state" id="empty-state">
+          <div class="empty-icon">✨</div>
+          <p>모든 할 일을 마쳤어요! 대단해요!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- === FOOTER CONTROLS === -->
+    <footer class="app-footer">
+      <button id="btn-reset-all" class="btn-reset">데이터 초기화 🧹</button>
+      <div class="footer-hint">할 일을 완료하면 🍪간식을 얻어요!</div>
+    </footer>
+
+    <!-- === LEVEL UP OVERLAY === -->
+    <div id="levelup-overlay" class="overlay" style="display: none;">
+      <div class="levelup-card card-pop">
+        <div class="levelup-emoji">🌟🐣🌟</div>
+        <h2>레벨 업! (Level Up)</h2>
+        <p>몽이가 더 건강하게 성장했어요!</p>
+        <div class="levelup-info">
+          현재 레벨: <span class="highlight">Level <span id="popup-pet-level">2</span></span>
+        </div>
+        <div class="levelup-unlock" id="levelup-unlock-item">
+          <div class="unlock-item-icon">🎀</div>
+          <p class="unlock-item-text">새로운 악세서리 <strong>리본</strong>을 잠금 해제했어요!</p>
+        </div>
+        <button id="btn-levelup-close" class="btn-bubble btn-orange">신난다! 🏠</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
